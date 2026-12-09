@@ -1,0 +1,12 @@
+{% load darna %}
+<div class="tableau-defile"><table>
+  <tr><th>Article</th><th class="n">Qté</th><th class="n">PU HT</th><th class="n">TVA</th><th class="n">Total HT</th><th class="n">Total TTC</th></tr>
+  {% for l in lignes %}
+  <tr><td>{{ l.libelle }}</td><td class="n">{{ l.quantite }}</td><td class="n">{{ l.prix_unitaire_ht|tnd }}</td>
+      <td class="n">{{ l.taux_tva|taux }}</td><td class="n">{{ l.montant_ht|tnd }}</td>
+      <td class="n"{% if not l.produit_id %} id="frais-livraison"{% endif %}>{{ l.montant_ttc|tnd }}</td></tr>
+  {% endfor %}
+  <tr><td colspan="5">Total HT</td><td class="n" id="total-ht">{{ total_ht|tnd }}</td></tr>
+  <tr><td colspan="5">TVA</td><td class="n" id="total-tva">{{ total_tva|tnd }}</td></tr>
+  <tr class="total"><td colspan="5">Total TTC</td><td class="n" id="total-ttc">{{ total_ttc|tnd }}</td></tr>
+</table></div>

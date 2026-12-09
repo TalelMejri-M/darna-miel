@@ -1,0 +1,11 @@
+{% extends "boutique/base.html" %}{% load darna %}
+{% block titre %}Mes commandes{% endblock %}
+{% block contenu %}
+<h1>Mes commandes</h1>
+<div class="tableau-defile"><table>
+  <tr><th>Référence</th><th>Date</th><th>Paiement</th><th>Statut</th><th class="n">Total TTC</th></tr>
+  {% for c in commandes %}<tr><td><a href="{{ c.get_absolute_url }}">{{ c.reference }}</a></td><td>{{ c.date_creation|date:"d/m/Y H:i" }}</td>
+  <td>{{ c.get_mode_paiement_display }}</td><td><span class="statut statut-{{ c.statut }}">{{ c.get_statut_display }}</span></td><td class="n">{{ c.total_ttc|tnd }}</td></tr>
+  {% empty %}<tr><td colspan="5">Aucune commande pour le moment.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

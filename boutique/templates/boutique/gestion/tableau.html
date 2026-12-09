@@ -1,0 +1,26 @@
+{% extends "boutique/base.html" %}{% load darna %}
+{% block titre %}Gestion{% endblock %}
+{% block contenu %}
+<h1>Espace de gestion</h1>
+{% include "boutique/gestion/_menu.html" %}
+<div class="actions boite">
+  <form method="post" action="{% url 'gestion_rapprochement' %}">{% csrf_token %}
+    <button class="btn btn-petit" type="submit">Lancer le rapprochement des paiements</button></form>
+  <form method="post" action="{% url 'gestion_panne' %}">{% csrf_token %}
+    <button class="btn btn-petit {% if reglages.passerelle_en_panne %}btn-danger{% else %}btn-clair{% endif %}" type="submit">
+      {% if reglages.passerelle_en_panne %}Passerelle EN PANNE : rétablir{% else %}Simuler une panne de la passerelle{% endif %}</button></form>
+</div>
+{% if alertes_stock %}<p class="alerte">Stock bas : {% for p in alertes_stock %}{{ p.reference }} ({{ p.disponible }} dispo / {{ p.stock }} physique){% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+<div class="compteurs">
+  <a href="{% url 'gestion' %}" class="statut">Toutes</a>
+  {% for code, nom, n in statuts %}<a href="?statut={{ code }}" class="statut statut-{{ code }}">{{ nom }} : {{ n }}</a>{% endfor %}
+</div>
+<div class="tableau-defile"><table>
+  <tr><th>Réf.</th><th>Date</th><th>Client</th><th>Zone</th><th>Paiement</th><th>Statut</th><th class="n">Total TTC</th></tr>
+  {% for c in commandes %}
+  <tr><td><a href="{% url 'gestion_commande' c.reference %}">{{ c.reference }}</a></td><td>{{ c.date_creation|date:"d/m H:i" }}</td>
+  <td>{{ c.nom_complet }}<br><span class="note">{{ c.telephone }}</span></td><td>{{ c.zone }}</td><td>{{ c.mode_paiement }}</td>
+  <td><span class="statut statut-{{ c.statut }}">{{ c.get_statut_display }}</span></td><td class="n">{{ c.total_ttc|tnd }}</td></tr>
+  {% empty %}<tr><td colspan="7">Aucune commande.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

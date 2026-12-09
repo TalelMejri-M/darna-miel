@@ -1,0 +1,16 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Contact{% endblock %}
+{% block contenu %}
+<nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="{% url 'accueil' %}">Accueil</a> <span>›</span> Contact</nav>
+<h1>Nous contacter</h1>
+<p class="sous-titre gauche">Une question sur un miel, une commande ou une livraison ? Écrivez-nous, nous vous répondons rapidement.</p>
+<div class="deux-colonnes">
+  <form method="post" class="boite" data-un-seul-envoi>{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Envoyer le message</button></form>
+  <div class="boite infos-contact">
+    <h2>Service client</h2>
+    <p><strong>Darna Miel</strong><br>Tunis, Tunisie</p>
+    <p><strong>Horaires</strong><br>Du lundi au samedi, de 9 h à 17 h</p>
+    <p><strong>Suivi de commande</strong><br>Retrouvez toutes vos commandes dans <a href="{% if user.is_authenticated %}{% url 'mes_commandes' %}{% else %}{% url 'connexion' %}{% endif %}">votre espace client</a>.</p>
+  </div>
+</div>
+{% endblock %}

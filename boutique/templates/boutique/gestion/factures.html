@@ -1,0 +1,11 @@
+{% extends "boutique/base.html" %}{% load darna %}
+{% block titre %}Factures et avoirs{% endblock %}
+{% block contenu %}
+<h1>Factures et avoirs</h1>
+{% include "boutique/gestion/_menu.html" %}
+<p class="note">Numérotation continue par type et par année (FA-2026-00001, 00002… ; AV-2026-00001…). Aucune facture ne peut être supprimée.</p>
+<div class="tableau-defile"><table><tr><th>Numéro</th><th>Type</th><th>Date</th><th>Commande</th><th>Client</th><th class="n">HT</th><th class="n">TVA</th><th class="n">TTC</th></tr>
+{% for d in documents %}<tr><td><a href="{{ d.get_absolute_url }}">{{ d.numero }}</a></td><td>{{ d.get_type_display }}</td><td>{{ d.date|date:"d/m/Y H:i" }}</td>
+<td><a href="{% url 'gestion_commande' d.commande.reference %}">{{ d.commande.reference }}</a></td><td>{{ d.client_nom }}</td><td class="n">{{ d.total_ht|tnd }}</td><td class="n">{{ d.total_tva|tnd }}</td><td class="n">{{ d.total_ttc|tnd }}</td></tr>
+{% empty %}<tr><td colspan="8">Aucune facture.</td></tr>{% endfor %}</table></div>
+{% endblock %}

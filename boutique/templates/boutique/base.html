@@ -1,0 +1,130 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Miel tunisien de qualité{% endblock %} | Darna Miel</title>
+  <meta name="description" content="Darna Miel : miels tunisiens de thym, romarin, fleur d'oranger, eucalyptus et jujubier (sidr). Coffrets cadeaux, livraison partout en Tunisie, paiement à la livraison.">
+  <meta name="theme-color" content="#2B1A0B">
+  <link rel="icon" href="{% static 'boutique/img/logo.svg' %}">
+  <link rel="stylesheet" href="{% static 'boutique/css/style.css' %}">
+</head>
+<body>
+  <a class="aller-contenu" href="#contenu">Aller au contenu</a>
+  <div class="barre-info">
+    <div class="conteneur">
+      <span>Livraison partout en Tunisie en 1 à 5 jours</span>
+      <span class="masque-mobile">Paiement à la livraison ou par carte</span>
+    </div>
+  </div>
+
+  <header class="entete">
+    <div class="conteneur entete-ligne">
+      <button class="menu-bouton" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="logo" href="{% url 'accueil' %}">
+        <img src="{% static 'boutique/img/logo.svg' %}" alt="" width="40" height="40">
+        <span>Darna<strong> Miel</strong></span>
+      </a>
+      <form class="recherche" action="{% url 'catalogue' %}" method="get" role="search">
+        <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Rechercher un miel, un coffret…" aria-label="Rechercher">
+        <button type="submit" aria-label="Lancer la recherche">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+      <div class="entete-icones">
+        {% if user.is_authenticated %}
+          <a class="icone-lien" href="{% url 'mes_commandes' %}" title="Mon compte">
+        {% else %}
+          <a class="icone-lien" href="{% url 'connexion' %}" title="Connexion">
+        {% endif %}
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="masque-mobile">{% if user.is_authenticated %}Mon compte{% else %}Connexion{% endif %}</span>
+        </a>
+        <a class="icone-lien panier-lien" href="{% url 'panier' %}" title="Panier">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L21 8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/></svg>
+          <span class="masque-mobile">Panier</span>
+          <span class="pastille" aria-label="{{ nb_articles_panier }} article(s)">{{ nb_articles_panier }}</span>
+        </a>
+      </div>
+    </div>
+    <nav id="menu" class="menu" aria-label="Menu principal">
+      <div class="conteneur menu-ligne">
+        <a href="{% url 'accueil' %}" {% if request.resolver_match.url_name == 'accueil' %}class="actif"{% endif %}>Accueil</a>
+        <a href="{% url 'catalogue' %}?categorie=miel">Nos miels</a>
+        <a href="{% url 'catalogue' %}?categorie=coffrets">Coffrets cadeaux</a>
+        <a href="{% url 'catalogue' %}?categorie=accessoires">Accessoires</a>
+        <a href="{% url 'catalogue' %}" {% if request.resolver_match.url_name == 'catalogue' and not request.GET.categorie %}class="actif"{% endif %}>Tous les produits</a>
+        <a href="{% url 'page' 'livraison' %}">Livraison</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        {% if user.is_authenticated %}
+          {% if user.is_staff %}<a href="{% url 'gestion' %}" class="lien-gestion">Gestion</a>{% endif %}
+          <a href="{% url 'mes_commandes' %}">Mes commandes</a>
+          <form method="post" action="{% url 'deconnexion' %}">{% csrf_token %}<button class="lien" type="submit">Déconnexion</button></form>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    {% if messages %}
+      <div class="conteneur"><ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul></div>
+    {% endif %}
+    {% block pleine_largeur %}{% endblock %}
+    <div class="conteneur">{% block contenu %}{% endblock %}</div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-atouts">
+      <div><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <p><strong>Livraison rapide</strong>1 à 5 jours, partout en Tunisie</p></div>
+      <div><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <p><strong>Paiement à la livraison</strong>en espèces, jusqu'à 500 TND</p></div>
+      <div><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <p><strong>Paiement sécurisé</strong>vos données de carte ne sont jamais stockées</p></div>
+      <div><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <p><strong>Qualité contrôlée</strong>miel pur, sélectionné avec soin</p></div>
+    </div>
+    <div class="conteneur colonnes">
+      <div>
+        <a class="logo logo-clair" href="{% url 'accueil' %}"><img src="{% static 'boutique/img/logo.svg' %}" alt="" width="36" height="36"><span>Darna<strong> Miel</strong></span></a>
+        <p>Des miels tunisiens choisis chez des apiculteurs passionnés, du rucher à votre table.</p>
+      </div>
+      <div>
+        <h3>Boutique</h3>
+        <a href="{% url 'catalogue' %}?categorie=miel">Nos miels</a>
+        <a href="{% url 'catalogue' %}?categorie=coffrets">Coffrets cadeaux</a>
+        <a href="{% url 'catalogue' %}?categorie=accessoires">Accessoires</a>
+        <a href="{% if user.is_authenticated %}{% url 'mes_commandes' %}{% else %}{% url 'connexion' %}{% endif %}">Mon compte</a>
+      </div>
+      <div>
+        <h3>Informations</h3>
+        <a href="{% url 'page' 'livraison' %}">Livraison et paiement</a>
+        <a href="{% url 'page' 'cgv' %}">Conditions générales de vente</a>
+        <a href="{% url 'page' 'mentions-legales' %}">Mentions légales</a>
+        <a href="{% url 'page' 'confidentialite' %}">Confidentialité</a>
+        <a href="{% url 'contact' %}">Nous contacter</a>
+      </div>
+      <div>
+        <h3>Moyens de paiement</h3>
+        <div class="moyens-paiement"><span>Espèces à la livraison</span><span>Carte bancaire</span></div>
+        <p class="petit">Prix en dinars tunisiens (TND), TVA incluse.</p>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <div class="conteneur">
+        <span>© {% now "Y" %} Darna Miel. Tous droits réservés. Photos non contractuelles.</span>
+        <span class="mention-demo">Boutique de démonstration : aucun paiement réel n'est effectué.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="bandeau-cookies" id="bandeau-cookies" role="region" aria-label="Information cookies" hidden>
+    <p>Nous utilisons uniquement des cookies nécessaires au fonctionnement du site (panier, connexion, sécurité). Aucun cookie publicitaire.
+      <a href="{% url 'page' 'confidentialite' %}">En savoir plus</a></p>
+    <button type="button" class="btn btn-petit" id="cookies-ok">J'ai compris</button>
+  </div>
+  <script src="{% static 'boutique/js/app.js' %}"></script>
+</body>
+</html>

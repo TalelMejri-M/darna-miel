@@ -1,0 +1,22 @@
+{% extends "boutique/base.html" %}{% load darna %}
+{% block titre %}Livraison et paiement</article>
+{% endblock %}
+{% block contenu %}
+<nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="{% url 'accueil' %}">Accueil</a> <span>›</span> Livraison et paiement</nav>
+<article class="page-texte large">
+<h1>Livraison et paiement</h1>
+<p>Nous livrons dans les 24 gouvernorats, répartis en 4 zones.</p>
+<div class="tableau-defile"><table>
+<tr><th>Zone</th><th>Gouvernorats</th><th class="n">Frais HT</th><th class="n">Frais TTC</th><th>Délai</th><th>Paiement à la livraison</th></tr>
+{% for z in zones %}<tr><td>{{ z.nom }}</td><td>{{ z.gouvernorats }}</td><td class="n">{{ z.frais_ht|tnd }}</td><td class="n">{{ z.frais_ttc|tnd }}</td><td>{{ z.delai }}</td><td>{{ z.cod_autorise|yesno:"Oui,Non" }}</td></tr>{% endfor %}
+</table></div>
+<h2>Paiement à la livraison (espèces)</h2>
+<ul><li>Disponible jusqu'à <strong>{{ cod_max|tnd }}</strong> TTC par commande.</li>
+<li>Nous vous appelons pour confirmer. Après <strong>{{ appels_max }} appels sans réponse</strong>, la commande est annulée.</li>
+<li>Vous payez le livreur en espèces ; la facture est émise à la livraison.</li></ul>
+<h2>Carte bancaire</h2>
+<ul><li>Vous êtes redirigé vers la page sécurisée de notre prestataire de paiement : la boutique ne voit jamais votre numéro de carte. Sur cette boutique de démonstration, le paiement fonctionne en <strong>mode test</strong> : aucune somme n'est débitée.</li>
+<li>Vos articles sont réservés <strong>{{ expiration }} minutes</strong>. Sans paiement dans ce délai, la commande expire.</li>
+<li>La facture est émise dès que la banque confirme le paiement.</li></ul>
+</article>
+{% endblock %}

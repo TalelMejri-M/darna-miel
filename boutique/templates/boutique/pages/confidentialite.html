@@ -1,0 +1,21 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Politique de confidentialité{% endblock %}
+{% block contenu %}
+<nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="{% url 'accueil' %}">Accueil</a> <span>›</span> Confidentialité</nav>
+<article class="page-texte">
+<h1>Politique de confidentialité</h1>
+<p>Nous attachons une grande importance à la protection de vos données personnelles. Cette page explique quelles données nous collectons et pourquoi.</p>
+<h2>Données collectées</h2>
+<ul><li><strong>Compte client</strong> : nom, prénom, e-mail et mot de passe (enregistré uniquement sous forme chiffrée et irréversible).</li>
+<li><strong>Commande</strong> : nom, adresse, ville, zone de livraison, téléphone, e-mail, articles et montants.</li>
+<li><strong>Contact</strong> : nom, e-mail et message.</li></ul>
+<h2>Ce que nous ne collectons jamais</h2>
+<p>Votre numéro de carte bancaire : il est saisi uniquement sur la page de notre prestataire de paiement, et n'est ni transmis à la boutique, ni enregistré, ni journalisé.</p>
+<h2>Finalité et durée de conservation</h2>
+<p>Vos données servent uniquement à traiter vos commandes, la livraison et la facturation. Les factures sont conservées pendant la durée légale.</p>
+<h2>Vos droits</h2>
+<p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données via le <a href="{% url 'contact' %}">formulaire de contact</a>. En Tunisie, la protection des données personnelles relève de la loi organique n° 2004-63 et de l'Instance nationale de protection des données personnelles (INPDP).</p>
+<h2>Cookies</h2>
+<p>Nous utilisons uniquement des cookies techniques nécessaires au fonctionnement du site : session, panier et protection contre la falsification de requêtes (CSRF). Aucun cookie publicitaire ni de mesure d'audience.</p>
+</article>
+{% endblock %}

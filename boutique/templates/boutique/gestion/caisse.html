@@ -1,0 +1,15 @@
+{% extends "boutique/base.html" %}{% load darna %}
+{% block titre %}Caisse du jour{% endblock %}
+{% block contenu %}
+<h1>État de caisse du {{ jour|date:"d/m/Y" }}</h1>
+{% include "boutique/gestion/_menu.html" %}
+<form method="get" class="actions"><div><label for="jour">Jour</label><input id="jour" type="date" name="jour" value="{{ jour|date:'Y-m-d' }}"></div><button class="btn btn-petit" type="submit">Afficher</button></form>
+<p class="note">Rapprochement entre les espèces remises par le livreur et la somme des commandes COD livrées ce jour. Les écarts sont notés, la facture n'est jamais modifiée.</p>
+<div class="tableau-defile"><table>
+<tr><th>Commande</th><th>Client</th><th class="n">Montant dû</th><th class="n">Encaissé</th><th class="n">Écart</th></tr>
+{% for c in livrees %}<tr><td><a href="{% url 'gestion_commande' c.reference %}">{{ c.reference }}</a></td><td>{{ c.nom_complet }}</td><td class="n">{{ c.total_ttc|tnd }}</td><td class="n">{{ c.montant_encaisse|tnd }}</td>
+<td class="n">{% if c.ecart_caisse %}<strong style="color:#C62828">{{ c.ecart_caisse|tnd }}</strong>{% else %}0{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5">Aucune livraison COD ce jour.</td></tr>{% endfor %}
+<tr class="total"><td colspan="2">Totaux</td><td class="n">{{ totaux.du|tnd }}</td><td class="n">{{ totaux.encaisse|tnd }}</td><td class="n">{{ totaux.ecart|tnd }}</td></tr>
+</table></div>
+{% endblock %}

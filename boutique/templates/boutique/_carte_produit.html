@@ -1,0 +1,35 @@
+{% load static darna %}{% with p=g.p %}
+{# Une carte = un miel. Les boutons de format changent le prix, l'image et le lien (app.js). #}
+<article class="carte" data-carte>
+  <a class="vignette-cadre" href="{{ p.get_absolute_url }}" data-lien tabindex="-1">
+    <img class="vignette" src="{% static 'boutique/img/'|add:p.image %}" alt="{{ p.nom }}" width="400" height="400" loading="lazy" data-image>
+    <span class="badge" data-badge{% if p.disponible > 5 %} hidden{% endif %}>{% if p.disponible <= 0 %}Épuisé{% else %}Plus que {{ p.disponible }} !{% endif %}</span>
+  </a>
+  <div class="corps">
+    <span class="categorie-nom">{{ p.categorie }}</span>
+    <h3><a href="{{ p.get_absolute_url }}" data-lien>{{ p.nom }}</a></h3>
+    <span class="prix" data-prix>{{ p.prix_ttc|tnd }}</span>
+    <form method="post" action="{% url 'panier_modifier' p.pk %}">{% csrf_token %}
+      <input type="hidden" name="mode" value="ajouter">
+      <input type="hidden" name="quantite" value="1">
+      <input type="hidden" name="suivant" value="{{ request.get_full_path }}">
+      {% if g.variantes|length > 1 %}
+        <fieldset class="formats">
+          <legend class="visuellement-cache">Format</legend>
+          {% for v in g.variantes %}
+            <label class="puce">
+              <input type="radio" name="variante" value="{{ v.pk }}" {% if v.pk == p.pk %}checked{% endif %}
+                     data-prix="{{ v.prix_ttc|tnd }}" data-lien="{{ v.get_absolute_url }}"
+                     data-image="{% static 'boutique/img/'|add:v.image %}" data-dispo="{{ v.disponible }}">
+              <span>{{ v.format }}</span>
+            </label>
+          {% endfor %}
+        </fieldset>
+      {% elif p.format %}
+        <p class="format">{{ p.format }}</p>
+      {% endif %}
+      <button class="btn btn-panier" type="submit" data-bouton {% if p.disponible <= 0 %}disabled{% endif %}>{% if p.disponible <= 0 %}Épuisé{% else %}Ajouter au panier{% endif %}</button>
+    </form>
+  </div>
+</article>
+{% endwith %}

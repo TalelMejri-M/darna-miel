@@ -1,0 +1,29 @@
+{% extends "boutique/base.html" %}{% load darna %}
+{% block titre %}Commander{% endblock %}
+{% block contenu %}
+<nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="{% url 'panier' %}">Panier</a> <span>›</span> Commande</nav>
+<h1>Valider ma commande</h1>
+<div class="deux-colonnes">
+  <form method="post" class="boite" data-un-seul-envoi>{% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.cle_idempotence }}
+    <h2>Livraison</h2>
+    {% for champ in form %}{% if champ.name in "nom_complet email telephone adresse ville zone" %}
+      <div class="champ">{{ champ.label_tag }}{{ champ }}{{ champ.errors }}</div>
+    {% endif %}{% endfor %}
+    <h2>Paiement</h2>
+    {{ form.mode_paiement.errors }}{{ form.mode_paiement }}
+    <p class="note">Paiement à la livraison : en espèces au livreur, jusqu'à {{ cod_max|tnd }}. Nous vous appelons pour confirmer.<br>
+    Carte bancaire : vous êtes redirigé vers notre page de paiement sécurisée. Vos articles sont réservés {{ expiration }} minutes.</p>
+    <p id="cod-refus" class="alerte" {% if not cod_refus %}hidden{% endif %}>{{ cod_refus|default:"" }}</p>
+    <div class="champ case">{{ form.accepte_cgv.errors }}<label>{{ form.accepte_cgv }} <span>J'ai lu et j'accepte les <a href="{% url 'page' 'cgv' %}" target="_blank">conditions générales de vente</a></span></label></div>
+    <button class="btn btn-large" type="submit">Commander avec obligation de paiement</button>
+  </form>
+  <aside class="boite resume">
+    <h2>Récapitulatif</h2>
+    {% include "boutique/_recap.html" %}
+    <p class="note">Les montants sont figés au moment où vous validez la commande.</p>
+  </aside>
+</div>
+{{ totaux_zones|json_script:"totaux-zones" }}
+{% endblock %}

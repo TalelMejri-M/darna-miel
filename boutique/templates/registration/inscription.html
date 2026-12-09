@@ -1,0 +1,8 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Créer un compte{% endblock %}
+{% block contenu %}
+<h1>Créer un compte</h1>
+<form method="post" class="boite" style="max-width:480px">{% csrf_token %}{{ form.as_p }}
+  <button class="btn btn-large" type="submit">Créer mon compte</button>
+  <p>Déjà inscrit ? <a href="{% url 'connexion' %}">Se connecter</a></p></form>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "boutique/base.html" %}{% load static darna %}
+{% block titre %}Miel tunisien de qualité{% endblock %}
+
+{% block pleine_largeur %}
+<section class="heros" style="background-image: linear-gradient(90deg, rgba(20,11,4,.92) 0%, rgba(20,11,4,.75) 45%, rgba(20,11,4,.15) 100%), url('{% static 'boutique/img/photos/coffret-decouverte.webp' %}');">
+  <div class="conteneur">
+    <div class="heros-texte">
+      <span class="surtitre">Miel 100 % tunisien</span>
+      <h1>Le goût authentique du miel <em>de chez nous</em></h1>
+      <p>Thym, romarin, fleur d'oranger, eucalyptus, jujubier (sidr)… Des miels purs, récoltés par des apiculteurs tunisiens et livrés chez vous.</p>
+      <div class="heros-boutons">
+        <a class="btn" href="{% url 'catalogue' %}?categorie=miel">Découvrir nos miels</a>
+        <a class="btn btn-contour" href="{% url 'catalogue' %}?categorie=coffrets">Idées cadeaux</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block contenu %}
+<section class="categories" aria-label="Nos catégories">
+  <a class="tuile" href="{% url 'catalogue' %}?categorie=miel">
+    <img src="{% static 'boutique/img/photos/thym.jpg' %}" alt="" width="600" height="400" loading="lazy">
+    <span><strong>Nos miels</strong>6 variétés, de 250 g à 1 kg</span>
+  </a>
+  <a class="tuile" href="{% url 'catalogue' %}?categorie=coffrets">
+    <img src="{% static 'boutique/img/photos/coffret-prestige.jpg' %}" alt="" width="600" height="400" loading="lazy">
+    <span><strong>Coffrets cadeaux</strong>pour faire plaisir</span>
+  </a>
+  <a class="tuile" href="{% url 'catalogue' %}?categorie=accessoires">
+    <img src="{% static 'boutique/img/photos/cuillere.jpg' %}" alt="" width="600" height="400" loading="lazy">
+    <span><strong>Accessoires</strong>l'art de servir le miel</span>
+  </a>
+</section>
+
+<h2 class="titre-section">Nos meilleures ventes</h2>
+<p class="sous-titre">Les miels préférés de nos clients, disponibles en plusieurs formats.</p>
+<div class="grille">{% for g in groupes %}{% include "boutique/_carte_produit.html" %}{% endfor %}</div>
+<p class="centre"><a class="btn btn-clair" href="{% url 'catalogue' %}">Voir tous les produits</a></p>
+
+<section class="histoire">
+  <img src="{% static 'boutique/img/photos/rucher.jpg' %}" alt="Cadre de ruche couvert d'abeilles" width="960" height="640" loading="lazy">
+  <div>
+    <span class="surtitre">Notre histoire</span>
+    <h2>Du rucher à votre table</h2>
+    <p>Darna Miel, c'est « notre miel » : celui que l'on trouve dans chaque maison tunisienne. Nous travaillons avec de petits apiculteurs de Zaghouan, du Cap Bon et du Sud pour vous proposer des miels purs, aux goûts bien distincts.</p>
+    <ol class="etapes">
+      <li><strong>Récolte</strong> chez des apiculteurs partenaires, au rythme des floraisons.</li>
+      <li><strong>Mise en pot</strong> avec soin, sans aucun ajout.</li>
+      <li><strong>Livraison</strong> partout en Tunisie, bien emballé.</li>
+    </ol>
+  </div>
+</section>
+
+<h2 class="titre-section">Livraison partout en Tunisie</h2>
+<div class="zones">
+  {% for z in zones %}
+  <div class="zone">
+    <strong>{{ z.nom }}</strong>
+    <span class="zone-prix">{{ z.frais_ttc|tnd }}</span>
+    <span class="zone-delai">{{ z.delai }}</span>
+    <small>{{ z.gouvernorats }}</small>
+  </div>
+  {% endfor %}
+</div>
+<p class="centre note">Paiement à la livraison possible jusqu'à 500 TND. <a href="{% url 'page' 'livraison' %}">Tous les détails</a></p>
+{% endblock %}

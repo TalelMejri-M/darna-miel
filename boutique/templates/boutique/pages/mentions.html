@@ -1,0 +1,24 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Mentions légales{% endblock %}
+{% block contenu %}
+<nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="{% url 'accueil' %}">Accueil</a> <span>›</span> Mentions légales</nav>
+<article class="page-texte">
+<h1>Mentions légales</h1>
+<h2>Éditeur du site</h2>
+<p>Darna Miel, boutique en ligne de miels tunisiens, Tunis, Tunisie.<br>
+Contact : via le <a href="{% url 'contact' %}">formulaire de contact</a>.</p>
+<p class="encadre">Ce site est une <strong>boutique de démonstration</strong> : aucune vente réelle n'est conclue et aucun paiement réel n'est effectué. Le paiement par carte fonctionne en mode test.</p>
+<h2>Hébergement</h2>
+<p>Serveur local de démonstration (Django, base de données MySQL).</p>
+<h2>Propriété intellectuelle</h2>
+<p>Les textes, le logo et la présentation du site sont la propriété de Darna Miel. Les photos de produits sont non contractuelles.</p>
+<h2>Crédits photos</h2>
+<ul>
+  <li>« Honey and Clementines », Roberta Sorge (Unsplash), licence CC0, via Wikimedia Commons.</li>
+  <li>« Honey dipper », Matankic, licence CC0, via Wikimedia Commons.</li>
+  <li>« Runny hunny », Scott Bauer, USDA ARS, domaine public, via Wikimedia Commons.</li>
+  <li>« Abeilles (Apis mellifera) sur un cadre (Colmar) », Gzen92, licence CC BY-SA 4.0, via Wikimedia Commons.</li>
+  <li>Autres photos : images d'illustration.</li>
+</ul>
+</article>
+{% endblock %}

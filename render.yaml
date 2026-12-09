@@ -1,0 +1,36 @@
+# Déploiement sur Render (offre gratuite).
+# Render lit ce fichier (« Blueprint ») et crée la base PostgreSQL et le site web.
+databases:
+  - name: darna-miel-db
+    plan: free
+    databaseName: darna_miel
+    user: darna
+
+services:
+  - type: web
+    name: darna-miel
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn darna.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        fromDatabase:
+          name: darna-miel-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: PASSERELLE_SECRET_HMAC
+        generateValue: true
+      - key: DEMO_ADMIN_PASSWORD
+        generateValue: true
+      - key: DEMO_CLIENT_PASSWORD
+        value: ClientMiel2026!
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_HTTPS
+        value: "True"
+      - key: WEB_CONCURRENCY
+        value: "2"

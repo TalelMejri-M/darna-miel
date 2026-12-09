@@ -1,0 +1,10 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Connexion{% endblock %}
+{% block contenu %}
+<h1>Connexion</h1>
+<form method="post" class="boite" style="max-width:420px">{% csrf_token %}
+  {{ form.as_p }}<input type="hidden" name="next" value="{{ next }}">
+  <button class="btn btn-large" type="submit">Se connecter</button>
+  <p><a href="{% url 'password_reset' %}">Mot de passe oublié ?</a> · <a href="{% url 'inscription' %}">Créer un compte</a></p>
+</form>
+{% endblock %}

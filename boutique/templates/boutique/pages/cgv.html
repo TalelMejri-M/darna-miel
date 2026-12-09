@@ -1,0 +1,19 @@
+{% extends "boutique/base.html" %}{% load darna %}
+{% block titre %}Conditions générales de vente</article>
+{% endblock %}
+{% block contenu %}
+<nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="{% url 'accueil' %}">Accueil</a> <span>›</span> CGV</nav>
+<article class="page-texte">
+<h1>Conditions générales de vente</h1>
+<p class="encadre">Boutique de démonstration : aucune vente réelle n'est conclue et aucun paiement réel n'est effectué.</p>
+<h2>1. Objet</h2><p>Les présentes conditions régissent les ventes de miels et d'accessoires proposés sur le site Darna Miel à des clients résidant en Tunisie.</p>
+<h2>2. Prix</h2><p>Les prix sont indiqués en dinars tunisiens (TND), avec 3 décimales, toutes taxes comprises. Le taux de TVA applicable à chaque article est indiqué sur la fiche produit et sur la facture. Le total est figé au moment de la validation de la commande.</p>
+<h2>3. Commande</h2><p>La commande est enregistrée lorsque le client clique sur « Commander ». Un numéro lui est attribué. Les articles sont réservés dès cette validation.</p>
+<h2>4. Paiement</h2>
+<ul><li><strong>À la livraison</strong> : en espèces, jusqu'à {{ cod_max|tnd }}. La commande est confirmée par téléphone ; après {{ appels_max }} appels sans réponse elle est annulée.</li>
+<li><strong>Carte bancaire</strong> : sur la page sécurisée de notre prestataire de paiement (en mode test sur cette boutique). La commande doit être payée dans les {{ expiration }} minutes, sinon elle expire et les articles sont remis en vente. Si un paiement arrive après ce délai, la commande est réactivée si le stock le permet, sinon le client est remboursé.</li></ul>
+<h2>5. Livraison</h2><p>Les frais dépendent de la zone (Grand Tunis, Nord, Sahel et Centre, Sud) : voir la page <a href="{% url 'page' 'livraison' %}">Livraison</a>.</p>
+<h2>6. Annulation, rétractation et retour</h2><p>Le client peut annuler sans frais avant l'expédition. Un produit retourné intact et non ouvert est remboursé. Toute annulation ou retour d'une commande facturée donne lieu à un <strong>avoir</strong> ; les factures ne sont jamais supprimées.</p>
+<h2>7. Réclamations</h2><p>Par le <a href="{% url 'contact' %}">formulaire de contact</a>.</p>
+</article>
+{% endblock %}

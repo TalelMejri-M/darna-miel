@@ -1,0 +1,22 @@
+reference;nom;categorie;format;prix_ht;taux_tva;stock;image;description
+MIEL-THYM-250;Miel de thym (Zaatar);Miel;250 g;14,900;7;45;photos/thym.jpg;Miel de thym sauvage récolté sur les collines de Zaghouan. Robe ambrée, goût puissant et légèrement épicé. Délicieux en tisane ou sur une tartine.
+MIEL-THYM-500;Miel de thym (Zaatar);Miel;500 g;27,000;7;30;photos/thym.jpg;Miel de thym sauvage récolté sur les collines de Zaghouan. Robe ambrée, goût puissant et légèrement épicé. Délicieux en tisane ou sur une tartine.
+MIEL-THYM-1000;Miel de thym (Zaatar);Miel;1 kg;52,000;7;12;photos/thym.jpg;Miel de thym sauvage récolté sur les collines de Zaghouan. Robe ambrée, goût puissant et légèrement épicé. Délicieux en tisane ou sur une tartine.
+MIEL-ROMA-250;Miel de romarin (Klil);Miel;250 g;12,000;7;35;photos/romarin.jpg;Miel clair et délicat, à la cristallisation fine et onctueuse. Parfait pour sucrer le thé, les yaourts et les pâtisseries.
+MIEL-ROMA-500;Miel de romarin (Klil);Miel;500 g;22,500;7;25;photos/romarin.jpg;Miel clair et délicat, à la cristallisation fine et onctueuse. Parfait pour sucrer le thé, les yaourts et les pâtisseries.
+MIEL-ROMA-1000;Miel de romarin (Klil);Miel;1 kg;43,000;7;10;photos/romarin.jpg;Miel clair et délicat, à la cristallisation fine et onctueuse. Parfait pour sucrer le thé, les yaourts et les pâtisseries.
+MIEL-ORAN-250;Miel de fleur d'oranger (Zhar);Miel;250 g;15,500;7;30;photos/oranger.jpg;Récolté au printemps au Cap Bon, au cœur des vergers d'agrumes. Notes florales et parfumées, texture fluide.
+MIEL-ORAN-500;Miel de fleur d'oranger (Zhar);Miel;500 g;29,500;7;20;photos/oranger.jpg;Récolté au printemps au Cap Bon, au cœur des vergers d'agrumes. Notes florales et parfumées, texture fluide.
+MIEL-ORAN-1000;Miel de fleur d'oranger (Zhar);Miel;1 kg;57,000;7;8;photos/oranger.jpg;Récolté au printemps au Cap Bon, au cœur des vergers d'agrumes. Notes florales et parfumées, texture fluide.
+MIEL-EUCA-250;Miel d'eucalyptus;Miel;250 g;10,500;7;30;photos/eucalyptus.jpg;Miel foncé aux notes boisées et légèrement mentholées. Très apprécié en hiver, dans une boisson chaude.
+MIEL-EUCA-500;Miel d'eucalyptus;Miel;500 g;19,500;7;20;photos/eucalyptus.jpg;Miel foncé aux notes boisées et légèrement mentholées. Très apprécié en hiver, dans une boisson chaude.
+MIEL-EUCA-1000;Miel d'eucalyptus;Miel;1 kg;37,000;7;0;photos/eucalyptus.jpg;Miel foncé aux notes boisées et légèrement mentholées. Très apprécié en hiver, dans une boisson chaude.
+MIEL-SIDR-250;Miel de jujubier (Sidr);Miel;250 g;22,000;7;15;photos/jujubier.avif;Miel rare du Sud tunisien, issu des fleurs du jujubier sauvage. Goût riche et caramélisé, très recherché.
+MIEL-SIDR-500;Miel de jujubier (Sidr);Miel;500 g;42,000;7;10;photos/jujubier.avif;Miel rare du Sud tunisien, issu des fleurs du jujubier sauvage. Goût riche et caramélisé, très recherché.
+MIEL-SIDR-1000;Miel de jujubier (Sidr);Miel;1 kg;82,000;7;1;photos/jujubier.avif;Miel rare du Sud tunisien, issu des fleurs du jujubier sauvage. Goût riche et caramélisé, très recherché.
+MIEL-FLEU-250;Miel toutes fleurs;Miel;250 g;9,000;7;50;photos/fleurs.jpg;Miel polyfloral de printemps, doux et équilibré : le miel du quotidien pour toute la famille.
+MIEL-FLEU-500;Miel toutes fleurs;Miel;500 g;17,000;7;40;photos/fleurs.jpg;Miel polyfloral de printemps, doux et équilibré : le miel du quotidien pour toute la famille.
+MIEL-FLEU-1000;Miel toutes fleurs;Miel;1 kg;32,500;7;25;photos/fleurs.jpg;Miel polyfloral de printemps, doux et équilibré : le miel du quotidien pour toute la famille.
+ACC-CUIL-01;Cuillère à miel en bois;Accessoires;1 pièce;6,000;19;60;photos/cuillere.jpg;Cuillère à miel tournée à la main. Ses rainures retiennent le miel pour le servir sans couler.
+ACC-COFF-01;Coffret cadeau découverte (3 x 250 g);Coffrets;3 pots;45,000;13;15;photos/coffret-decouverte.webp;Trois pots de 250 g : thym, romarin et fleur d'oranger. Une belle idée cadeau pour découvrir nos miels.
+ACC-COFF-02;Coffret prestige jujubier et oranger;Coffrets;2 pots;78,000;13;6;photos/coffret-prestige.jpg;Deux miels d'exception, jujubier et fleur d'oranger, accompagnés d'une cuillère à miel. Le cadeau des grandes occasions.

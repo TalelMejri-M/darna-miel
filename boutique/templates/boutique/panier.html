@@ -1,0 +1,54 @@
+{% extends "boutique/base.html" %}{% load static darna %}
+{% block titre %}Mon panier{% endblock %}
+{% block contenu %}
+<nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="{% url 'accueil' %}">Accueil</a> <span>›</span> Panier</nav>
+<h1>Mon panier</h1>
+{% if not lignes %}
+  <div class="vide">
+    <svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L21 8H6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/></svg>
+    <p>Votre panier est vide.</p>
+    <a class="btn" href="{% url 'catalogue' %}">Découvrir nos miels</a>
+  </div>
+{% else %}
+<div class="panier-mise-en-page">
+  <div class="panier-lignes">
+    {% for l in lignes %}{% if l.produit_id %}
+    <div class="panier-ligne">
+      <a href="{{ l.produit.get_absolute_url }}"><img src="{% static 'boutique/img/'|add:l.produit.image %}" alt="" width="96" height="96"></a>
+      <div class="panier-info">
+        <a class="panier-nom" href="{{ l.produit.get_absolute_url }}">{{ l.libelle }}</a>
+        <span class="note">{{ l.produit.prix_ttc|tnd }} l'unité · {{ l.produit.disponible }} en stock</span>
+        <div class="panier-actions">
+          <form method="post" action="{% url 'panier_modifier' l.produit_id %}" class="quantite-form">{% csrf_token %}
+            <input class="qte" type="number" name="quantite" value="{{ l.quantite }}" min="0" step="1" aria-label="Quantité">
+            <button class="btn btn-clair btn-petit" type="submit">Mettre à jour</button>
+          </form>
+          <form method="post" action="{% url 'panier_modifier' l.produit_id %}">{% csrf_token %}
+            <input type="hidden" name="quantite" value="0"><button class="lien-retirer" type="submit">Retirer</button>
+          </form>
+        </div>
+      </div>
+      <strong class="panier-montant">{{ l.montant_ttc|tnd }}</strong>
+    </div>
+    {% endif %}{% endfor %}
+    <p><a href="{% url 'catalogue' %}">← Continuer mes achats</a></p>
+  </div>
+  <aside class="boite resume">
+    <h2>Récapitulatif</h2>
+    <form method="get">
+      <label for="zone">Zone de livraison</label>
+      <select id="zone" name="zone" onchange="this.form.submit()">{% for z in zones %}<option value="{{ z.pk }}" {% if z == zone %}selected{% endif %}>{{ z.nom }} ({{ z.frais_ttc|tnd }})</option>{% endfor %}</select>
+      <noscript><button class="btn btn-petit" type="submit">Recalculer</button></noscript>
+    </form>
+    <dl class="totaux">
+      {% for l in lignes %}{% if not l.produit_id %}<dt>Livraison</dt><dd>{{ l.montant_ttc|tnd }}</dd>{% endif %}{% endfor %}
+      <dt>Total HT</dt><dd>{{ total_ht|tnd }}</dd>
+      <dt>TVA</dt><dd>{{ total_tva|tnd }}</dd>
+      <dt class="grand">Total TTC</dt><dd class="grand">{{ total_ttc|tnd }}</dd>
+    </dl>
+    <a class="btn btn-large" href="{% url 'commander' %}">Passer la commande</a>
+    <p class="note centre-texte">Paiement à la livraison ou par carte</p>
+  </aside>
+</div>
+{% endif %}
+{% endblock %}

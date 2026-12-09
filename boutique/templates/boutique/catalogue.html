@@ -1,0 +1,18 @@
+{% extends "boutique/base.html" %}
+{% block titre %}{% if categorie %}{{ categorie.nom }}{% else %}Tous nos produits{% endif %}{% endblock %}
+{% block contenu %}
+<nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="{% url 'accueil' %}">Accueil</a> <span>›</span> {% if categorie %}<a href="{% url 'catalogue' %}">Boutique</a> <span>›</span> {{ categorie.nom }}{% else %}Boutique{% endif %}</nav>
+<div class="entete-page">
+  <h1>{% if q %}Résultats pour « {{ q }} »{% elif categorie %}{{ categorie.nom }}{% else %}Tous nos produits{% endif %}</h1>
+  <p class="note">{{ groupes|length }} produit{{ groupes|length|pluralize }}</p>
+</div>
+<div class="filtres">
+  <a href="{% url 'catalogue' %}" class="{% if not categorie %}actif{% endif %}">Tout</a>
+  {% for c in categories %}<a href="?categorie={{ c.slug }}" class="{% if categorie == c %}actif{% endif %}">{{ c.nom }}</a>{% endfor %}
+</div>
+<div class="grille">
+  {% for g in groupes %}{% include "boutique/_carte_produit.html" %}{% empty %}
+  <div class="vide"><p>Aucun produit ne correspond à votre recherche.</p><a class="btn" href="{% url 'catalogue' %}">Voir tous les produits</a></div>
+  {% endfor %}
+</div>
+{% endblock %}

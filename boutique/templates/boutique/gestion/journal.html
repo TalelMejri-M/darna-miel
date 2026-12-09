@@ -1,0 +1,13 @@
+{% extends "boutique/base.html" %}{% load darna %}
+{% block titre %}Journaux{% endblock %}
+{% block contenu %}
+<h1>Journaux</h1>
+{% include "boutique/gestion/_menu.html" %}
+<h2>Journal des paiements (sans numéro de carte ni secret)</h2>
+<div class="tableau-defile"><table><tr><th>Date</th><th>Résultat</th><th>Commande</th><th>Statut annoncé</th><th>Montant</th><th>Devise</th><th>event_id</th><th>Détail</th></tr>
+{% for j in journal %}<tr><td>{{ j.date|date:"d/m H:i:s" }}</td><td>{{ j.get_resultat_display }}</td><td>{{ j.reference_commande }}</td><td>{{ j.statut_annonce }}</td><td>{{ j.montant_annonce }}</td><td>{{ j.devise_annoncee }}</td><td class="note">{{ j.event_id|truncatechars:16 }}</td><td>{{ j.detail }}</td></tr>
+{% empty %}<tr><td colspan="8">Vide.</td></tr>{% endfor %}</table></div>
+<h2>Mouvements de stock</h2>
+<div class="tableau-defile"><table><tr><th>Date</th><th>Produit</th><th>Type</th><th class="n">Qté</th><th class="n">Stock après</th><th class="n">Réservé après</th><th>Commande</th><th>Note</th></tr>
+{% for m in mouvements %}<tr><td>{{ m.date|date:"d/m H:i:s" }}</td><td>{{ m.produit.reference }}</td><td>{{ m.get_type_display }}</td><td class="n">{{ m.quantite }}</td><td class="n">{{ m.stock_apres }}</td><td class="n">{{ m.reserve_apres }}</td><td>{{ m.commande|default:"" }}</td><td>{{ m.note }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

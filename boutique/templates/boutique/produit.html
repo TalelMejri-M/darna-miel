@@ -1,0 +1,55 @@
+{% extends "boutique/base.html" %}{% load static darna %}
+{% block titre %}{{ p.nom }} {{ p.format }}{% endblock %}
+{% block contenu %}
+<nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="{% url 'accueil' %}">Accueil</a> <span>›</span> <a href="{% url 'catalogue' %}?categorie={{ p.categorie.slug }}">{{ p.categorie }}</a> <span>›</span> {{ p.nom }}</nav>
+<div class="fiche">
+  <div class="fiche-image">
+    <img class="grande-image" src="{% static 'boutique/img/'|add:p.image %}" alt="{{ p.nom }} {{ p.format }}" width="600" height="600">
+    {% if p.disponible <= 0 %}<span class="badge">Épuisé</span>{% elif p.disponible <= 5 %}<span class="badge">Plus que {{ p.disponible }} !</span>{% endif %}
+  </div>
+  <div class="fiche-infos">
+    <span class="categorie-nom">{{ p.categorie }}</span>
+    <h1>{{ p.nom }}</h1>
+    <p class="prix-grand">{{ p.prix_ttc|tnd }}</p>
+    <p class="note">TVA {{ p.taux_tva|taux }} incluse · Réf. {{ p.reference }}</p>
+    <p class="description">{{ p.description }}</p>
+
+    {% if variantes %}
+      <p class="etiquette">Format</p>
+      <div class="formats formats-fiche">
+        {% for v in formats %}{% if v.pk == p.pk %}<span class="puce" aria-current="true"><span class="choisi">{{ v.format }}</span></span>{% else %}<a class="puce" href="{{ v.get_absolute_url }}"><span>{{ v.format }}</span></a>{% endif %}{% endfor %}
+      </div>
+    {% elif p.format %}
+      <p class="etiquette">Format : <strong>{{ p.format }}</strong></p>
+    {% endif %}
+
+    {% if p.disponible > 0 %}
+      <p class="dispo"><span class="point"></span> En stock{% if p.disponible <= 5 %} : plus que {{ p.disponible }} disponible{{ p.disponible|pluralize }}{% endif %}</p>
+      <form method="post" action="{% url 'panier_modifier' p.pk %}" class="achat">{% csrf_token %}
+        <input type="hidden" name="mode" value="ajouter">
+        <input type="hidden" name="suivant" value="{{ request.path }}">
+        <div class="quantite" data-quantite>
+          <button type="button" data-moins aria-label="Diminuer la quantité">−</button>
+          <input id="qte" type="number" name="quantite" value="1" min="1" max="{{ p.disponible }}" step="1" aria-label="Quantité">
+          <button type="button" data-plus aria-label="Augmenter la quantité">+</button>
+        </div>
+        <button class="btn btn-panier" type="submit">Ajouter au panier</button>
+      </form>
+    {% else %}
+      <p class="epuise">Épuisé : ce produit n'est plus disponible pour le moment.</p>
+      <button class="btn btn-panier" disabled>Épuisé</button>
+    {% endif %}
+
+    <ul class="garanties">
+      <li>Livraison en 1 à 5 jours partout en Tunisie</li>
+      <li>Paiement à la livraison jusqu'à 500 TND</li>
+      <li>Paiement par carte sécurisé</li>
+    </ul>
+  </div>
+</div>
+
+{% if suggestions %}
+<h2 class="titre-section">Vous aimerez aussi</h2>
+<div class="grille">{% for g in suggestions %}{% include "boutique/_carte_produit.html" %}{% endfor %}</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "boutique/base.html" %}{% load darna %}
+{% block titre %}Gestion {{ c.reference }}{% endblock %}
+{% block contenu %}
+<h1>Commande {{ c.reference }} <span class="statut statut-{{ c.statut }}">{{ c.get_statut_display }}</span></h1>
+{% include "boutique/gestion/_menu.html" %}
+<div class="deux-colonnes">
+<div>
+  <div class="boite">
+    <h2>Actions</h2>
+    <p class="note">Passages permis depuis « {{ c.get_statut_display }} » :
+      {% for t in transitions %}{{ t }}{% if not forloop.last %}, {% endif %}{% empty %}aucun (statut final){% endfor %}.</p>
+    <div class="actions">
+    {% if c.statut == "A_CONFIRMER" %}
+      <form method="post" action="{% url 'gestion_action' c.reference %}">{% csrf_token %}<input type="hidden" name="action" value="confirmer">
+        <button class="btn btn-petit" type="submit">Appel : client confirmé → En préparation</button></form>
+      <form method="post" action="{% url 'gestion_action' c.reference %}">{% csrf_token %}<input type="hidden" name="action" value="sans_reponse">
+        <button class="btn btn-petit btn-clair" type="submit">Appel sans réponse ({{ c.nb_appels_sans_reponse }}/{{ appels_max|default:3 }})</button></form>
+    {% endif %}
+    {% if c.statut == "PAYEE" %}
+      <form method="post" action="{% url 'gestion_action' c.reference %}">{% csrf_token %}<input type="hidden" name="action" value="preparer">
+        <button class="btn btn-petit" type="submit">Mettre en préparation</button></form>
+    {% endif %}
+    {% if c.statut == "EN_PREPARATION" %}
+      <form method="post" action="{% url 'gestion_action' c.reference %}">{% csrf_token %}<input type="hidden" name="action" value="expedier">
+        <button class="btn btn-petit" type="submit">Expédier (remettre au livreur)</button></form>
+    {% endif %}
+    {% if c.statut == "EXPEDIEE" %}
+      <form method="post" action="{% url 'gestion_action' c.reference %}">{% csrf_token %}<input type="hidden" name="action" value="livrer">
+        {% if c.mode_paiement == "COD" %}<div><label for="me">Montant encaissé (TND)</label><input id="me" type="text" name="montant_encaisse" value="{{ c.total_ttc }}"></div>{% endif %}
+        <button class="btn btn-petit" type="submit">Livrée{% if c.mode_paiement == "COD" %} + encaissement{% endif %}</button></form>
+    {% endif %}
+    {% if c.statut == "EXPEDIEE" or c.statut == "LIVREE" %}
+      <form method="post" action="{% url 'gestion_action' c.reference %}">{% csrf_token %}<input type="hidden" name="action" value="retourner">
+        <div><label>Motif</label><input type="text" name="motif" value="{% if c.statut == 'EXPEDIEE' %}Refus du client à la livraison{% else %}Retour du client{% endif %}"></div>
+        <div><label>Produit</label><select name="intact"><option value="1">Intact (remis en stock)</option><option value="0">Abîmé (pas remis)</option></select></div>
+        <button class="btn btn-petit btn-danger" type="submit">Retour total</button></form>
+    {% endif %}
+    {% if c.statut == "A_CONFIRMER" or c.statut == "VALIDEE" or c.statut == "PAYEE" or c.statut == "EN_PREPARATION" %}
+      <form method="post" action="{% url 'gestion_action' c.reference %}">{% csrf_token %}<input type="hidden" name="action" value="annuler">
+        <div><label>Motif</label><input type="text" name="motif" value="Annulation demandée par le client"></div>
+        <button class="btn btn-petit btn-danger" type="submit">Annuler{% if c.statut == "PAYEE" or c.statut == "EN_PREPARATION" and c.mode_paiement == "CARTE" %} + rembourser{% endif %}</button></form>
+    {% endif %}
+    {% if c.statut == "VALIDEE" or c.statut == "EXPIREE" %}
+      <form method="post" action="{% url 'gestion_rapprochement' %}">{% csrf_token %}<input type="hidden" name="suivant" value="{{ request.path }}">
+        <button class="btn btn-petit btn-clair" type="submit">Rapprochement (interroger la passerelle)</button></form>
+    {% endif %}
+    </div>
+    {% if c.statut == "LIVREE" %}
+      <h3>Retour partiel</h3>
+      <form method="post" action="{% url 'gestion_action' c.reference %}">{% csrf_token %}<input type="hidden" name="action" value="retour_partiel">
+        <table>{% for l in lignes %}{% if l.produit_id %}<tr><td>{{ l.libelle }} (livré {{ l.quantite }}, déjà rendu {{ l.quantite_retournee }})</td>
+          <td><input class="qte" type="number" min="0" max="{{ l.quantite }}" name="rendre_{{ l.id }}" value="0" aria-label="Quantité rendue"></td></tr>{% endif %}{% endfor %}</table>
+        <p><input type="text" name="motif" value="Retour partiel"> <select name="intact"><option value="1">Intact</option><option value="0">Abîmé</option></select>
+        <button class="btn btn-petit" type="submit">Enregistrer le retour partiel (avoir partiel)</button></p>
+      </form>
+    {% endif %}
+    {% if c.mode_paiement == "CARTE" and transactions %}
+      <h3>Outils de test des notifications</h3>
+      <div class="actions">
+      <form method="post" action="{% url 'gestion_notification' c.reference %}">{% csrf_token %}<input type="hidden" name="quoi" value="rejouer"><button class="btn btn-petit btn-clair" type="submit">Rejouer la notification</button></form>
+      <form method="post" action="{% url 'gestion_notification' c.reference %}">{% csrf_token %}<input type="hidden" name="quoi" value="signature"><button class="btn btn-petit btn-clair" type="submit">Envoyer avec signature fausse</button></form>
+      <form method="post" action="{% url 'gestion_notification' c.reference %}">{% csrf_token %}<input type="hidden" name="quoi" value="montant"><button class="btn btn-petit btn-clair" type="submit">Envoyer avec montant différent</button></form>
+      </div>
+    {% endif %}
+  </div>
+
+  <h2>Lignes (total figé)</h2>
+  {% include "boutique/_recap.html" with total_ht=c.total_ht total_tva=c.total_tva total_ttc=c.total_ttc %}
+
+  <h2>Historique des statuts</h2>
+  <div class="tableau-defile"><table><tr><th>Date</th><th>De</th><th>Vers</th><th>Note</th><th>Par</th></tr>
+  {% for h in c.historique.all %}<tr><td>{{ h.date|date:"d/m H:i:s" }}</td><td>{{ h.ancien }}</td><td>{{ h.nouveau }}</td><td>{{ h.note }}</td><td>{{ h.auteur }}</td></tr>{% endfor %}</table></div>
+
+  <h2>Mouvements de stock</h2>
+  <div class="tableau-defile"><table><tr><th>Date</th><th>Produit</th><th>Type</th><th class="n">Qté</th><th class="n">Stock</th><th class="n">Réservé</th></tr>
+  {% for m in mouvements %}<tr><td>{{ m.date|date:"d/m H:i:s" }}</td><td>{{ m.produit.reference }}</td><td>{{ m.type }}</td><td class="n">{{ m.quantite }}</td><td class="n">{{ m.stock_apres }}</td><td class="n">{{ m.reserve_apres }}</td></tr>{% endfor %}</table></div>
+</div>
+
+<div>
+  <div class="boite">
+    <h2>Client et livraison</h2>
+    <p>{{ c.nom_complet }}<br>{{ c.email }}<br>Tél. {{ c.telephone }}<br>{{ c.adresse }}, {{ c.ville }}<br>Zone : {{ c.zone }}</p>
+    <p>Paiement : <strong>{{ c.get_mode_paiement_display }}</strong><br>Stock : {{ c.get_etat_stock_display }}
+    {% if c.echeance %}<br>Échéance : {{ c.echeance|date:"d/m/Y H:i:s" }}{% endif %}
+    {% if c.motif %}<br>Motif : {{ c.motif }}{% endif %}</p>
+    {% if c.mode_paiement == "COD" %}<p><strong>Bon de livraison - montant à encaisser : {{ c.total_ttc|tnd }}</strong>
+      {% if c.montant_encaisse is not None %}<br>Encaissé : {{ c.montant_encaisse|tnd }} · Écart : {{ c.ecart_caisse|tnd }}{% endif %}</p>{% endif %}
+  </div>
+  <div class="boite"><h2>Appels</h2>
+    {% for a in c.appels.all %}<p>{{ a.date|date:"d/m H:i" }} - {{ a.get_resultat_display }} {{ a.note }} ({{ a.auteur }})</p>{% empty %}<p class="note">Aucun appel.</p>{% endfor %}</div>
+  <div class="boite"><h2>Paiements</h2>
+    {% for p in c.paiements.all %}<p>{{ p.date|date:"d/m H:i:s" }} - {{ p.get_statut_display }} {{ p.montant|tnd }}<br><span class="note">{{ p.note }}</span></p>{% endfor %}</div>
+  <div class="boite"><h2>Factures et avoirs</h2>
+    {% for d in documents %}<p><a href="{{ d.get_absolute_url }}">{{ d.get_type_display }} {{ d.numero }}</a> : {{ d.total_ttc|tnd }}</p>{% empty %}<p class="note">Aucun document.</p>{% endfor %}</div>
+  {% if c.mode_paiement == "CARTE" %}
+  <div class="boite"><h2>Passerelle (transactions)</h2>
+    {% for t in transactions %}<p>{{ t.date_creation|date:"H:i:s" }} : {{ t.get_statut_display }} {{ t.montant|tnd }}{% if t.statut != "EN_ATTENTE" and not t.notification_envoyee %} <strong>(notification perdue)</strong>{% endif %}</p>{% endfor %}
+    <h3>Journal des notifications</h3>
+    {% for j in journal %}<p class="note">{{ j.date|date:"H:i:s" }} <strong>{{ j.get_resultat_display }}</strong> {{ j.statut_annonce }} {{ j.montant_annonce }} {{ j.detail }}</p>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+</div>
+{% endblock %}

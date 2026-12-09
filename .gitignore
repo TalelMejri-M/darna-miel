@@ -1,0 +1,32 @@
+# --- Secrets ---
+.env
+*.env
+!.env.example
+*.pem
+*.key
+
+# --- Environnement Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# --- Bases locales, sauvegardes et exports ---
+*.sqlite3
+*.sql
+sauvegardes/
+
+# --- Données réelles de clients ---
+donnees_client/
+
+# --- Fichiers générés ---
+rapports/
+staticfiles/
+*.log
+
+# --- Éditeurs et système ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

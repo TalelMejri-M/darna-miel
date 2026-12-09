@@ -1,0 +1,58 @@
+{% load darna %}<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paiement sécurisé - Darna Miel</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;background:#F3F5F9;color:#1F2A44}
+  .test{background:#FFF4D6;color:#6B4B00;text-align:center;padding:.55rem 1rem;font-size:.88rem;border-bottom:1px solid #F0D58A}
+  .test strong{background:#E0A100;color:#fff;border-radius:4px;padding:.05rem .45rem;margin-right:.4rem;font-size:.78rem;letter-spacing:.05em}
+  .haut{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:1.4rem 1rem .2rem;color:#5B6478;font-size:.9rem}
+  .haut svg{color:#1B7F3B}
+  .carte{max-width:440px;margin:1rem auto 2rem;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(31,42,68,.10);overflow:hidden}
+  .commande{background:#1F2A44;color:#fff;padding:1.2rem 1.5rem}
+  .commande small{color:#AFC0E0;display:block}
+  .montant{font-size:2rem;font-weight:700;margin-top:.2rem}
+  .corps{padding:1.4rem 1.5rem 1.6rem}
+  label{display:block;font-weight:600;margin:.9rem 0 .35rem;font-size:.88rem;color:#3A4560}
+  input[type=text],input[type=password]{width:100%;padding:.8rem .9rem;border:1px solid #C9D1DE;border-radius:10px;font-size:1rem;background:#FBFCFE}
+  input[type=text]:focus,input[type=password]:focus{outline:none;border-color:#2F6FED;box-shadow:0 0 0 3px rgba(47,111,237,.15)}
+  .ligne{display:flex;gap:.8rem}.ligne>div{flex:1}
+  button{width:100%;margin-top:1.3rem;padding:.95rem;background:#2F6FED;color:#fff;border:0;border-radius:10px;font-size:1.05rem;font-weight:700;cursor:pointer}
+  button:hover{background:#2159C8} button:disabled{background:#9AA8C2}
+  .err{color:#B42318;font-size:.85rem} .case{display:flex;gap:.5rem;font-weight:normal;align-items:flex-start;font-size:.82rem;color:#5B6478}
+  .securite{text-align:center;color:#5B6478;font-size:.82rem;margin:1rem 0 0}
+  .retour{text-align:center;margin-top:1.1rem;font-size:.9rem} a{color:#2F6FED}
+  .pied{text-align:center;color:#8A93A6;font-size:.8rem;padding-bottom:2rem}
+</style></head>
+<body>
+<div class="test"><strong>MODE TEST</strong>Aucune carte n'est débitée.</div>
+<div class="haut"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Paiement sécurisé</div>
+<div class="carte">
+  <div class="commande"><small>Darna Miel · Commande {{ tx.reference_commande }}</small>
+  <div class="montant">{{ tx.montant|tnd }}</div></div>
+  <div class="corps">
+  {% if tx.statut != "EN_ATTENTE" %}
+    <p>Ce paiement a déjà été traité ({{ tx.get_statut_display }}).</p>
+    <p><a href="{{ retour }}">Retourner sur la boutique</a></p>
+  {% else %}
+  <form method="post" action="{% url 'passerelle_payer' tx.jeton %}" id="form-paiement">{% csrf_token %}
+    {{ form.non_field_errors }}
+    <label for="id_numero">{{ form.numero.label }}</label>{{ form.numero }}<div class="err">{{ form.numero.errors }}</div>
+    <div class="ligne">
+      <div><label for="id_expiration">{{ form.expiration.label }}</label>{{ form.expiration }}<div class="err">{{ form.expiration.errors }}</div></div>
+      <div><label for="id_cvc">{{ form.cvc.label }}</label>{{ form.cvc }}<div class="err">{{ form.cvc.errors }}</div></div>
+    </div>
+    <label class="case">{{ form.perdre_notification }} <span>{{ form.perdre_notification.label }}</span></label>
+    <button type="submit">Payer {{ tx.montant|tnd }}</button>
+  </form>
+  <p class="securite">Votre numéro de carte n'est jamais enregistré.</p>
+  <p class="retour"><a href="{{ retour }}">Annuler et retourner sur la boutique</a></p>
+  {% endif %}
+  </div>
+</div>
+<p class="pied">© Darna Miel · Paiement traité par notre prestataire de paiement</p>
+<script>
+  var f = document.getElementById("form-paiement");
+  if (f) f.addEventListener("submit", function(){ var b=f.querySelector("button"); setTimeout(function(){b.disabled=true;b.textContent="Traitement…";},0); });
+</script>
+</body></html>

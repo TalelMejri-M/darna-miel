@@ -1,0 +1,9 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Page introuvable{% endblock %}
+{% block contenu %}
+<div class="vide" style="margin-top:2rem">
+  <h1>Page introuvable</h1>
+  <p>La page que vous cherchez n'existe pas ou a été déplacée.</p>
+  <a class="btn" href="{% url 'accueil' %}">Retour à l'accueil</a>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "boutique/base.html" %}{% load darna %}
+{% block titre %}{{ f.get_type_display }} {{ f.numero }}{% endblock %}
+{% block contenu %}
+<p class="pas-imprimer"><button class="btn btn-clair btn-petit" onclick="window.print()">Imprimer</button></p>
+<div class="facture">
+  <div class="deux-colonnes">
+    <div><h1>{{ f.get_type_display }} n° {{ f.numero }}</h1>
+      <p>Date : {{ f.date|date:"d/m/Y H:i" }}<br>Commande : {{ f.commande.reference }}<br>
+      {% if f.facture_origine %}Annule (en tout ou partie) la facture {{ f.facture_origine.numero }}<br>Motif : {{ f.motif }}{% endif %}</p></div>
+    <div><strong>Darna Miel</strong><br>Tunis, Tunisie<br><br>
+      <strong>Client :</strong><br>{{ f.client_nom }}<br>{{ f.client_adresse }}</div>
+  </div>
+  <div class="tableau-defile"><table>
+    <tr><th>Réf.</th><th>Désignation</th><th class="n">Qté</th><th class="n">PU HT</th><th class="n">TVA</th><th class="n">Montant HT</th><th class="n">TVA</th><th class="n">Montant TTC</th></tr>
+    {% for l in lignes %}<tr><td>{{ l.reference }}</td><td>{{ l.libelle }}</td><td class="n">{{ l.quantite }}</td><td class="n">{{ l.prix_unitaire_ht|tnd }}</td>
+      <td class="n">{{ l.taux_tva|taux }}</td><td class="n">{{ l.montant_ht|tnd }}</td><td class="n">{{ l.montant_tva|tnd }}</td><td class="n">{{ l.montant_ttc|tnd }}</td></tr>{% endfor %}
+  </table></div>
+  <h3>Récapitulatif de TVA</h3>
+  <div class="tableau-defile"><table><tr><th>Taux</th><th class="n">Base HT</th><th class="n">TVA</th></tr>
+    {% for t, r in recap.items %}<tr><td>{{ t|taux }}</td><td class="n">{{ r.base|tnd }}</td><td class="n">{{ r.tva|tnd }}</td></tr>{% endfor %}
+    <tr><td>Total HT</td><td class="n" colspan="2">{{ f.total_ht|tnd }}</td></tr>
+    <tr><td>Total TVA</td><td class="n" colspan="2">{{ f.total_tva|tnd }}</td></tr>
+    <tr class="total"><td>Total TTC</td><td class="n" colspan="2">{{ f.total_ttc|tnd }}</td></tr>
+  </table></div>
+  <p class="note">Montants en dinars tunisiens, 3 décimales. TVA calculée ligne par ligne puis arrondie au millime ; Total HT + TVA = TTC.
+  Une facture n'est jamais supprimée : une annulation donne lieu à un avoir.<br>Document émis par une boutique de démonstration.</p>
+</div>
+{% endblock %}

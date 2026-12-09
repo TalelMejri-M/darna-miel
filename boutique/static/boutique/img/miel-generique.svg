@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Pot de miel Miel"><defs><radialGradient id="fond" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#4A2E14"/><stop offset="1" stop-color="#140B04"/></radialGradient></defs><rect width="400" height="400" fill="url(#fond)"/><ellipse cx="200" cy="350" rx="135" ry="16" fill="#000" opacity=".45"/><g fill="#F28C28" opacity=".22"><polygon points="40,30 70,13 100,30 100,65 70,82 40,65"/><polygon points="300,320 330,303 360,320 360,355 330,372 300,355"/><polygon points="330,40 350,29 370,40 370,63 350,74 330,63"/></g>
+<rect x="130" y="70" width="140" height="40" rx="8" fill="#D9A441"/><rect x="125" y="100" width="150" height="16" rx="6" fill="#B07F25"/>
+<path d="M120 125 h160 q20 0 20 20 v170 q0 30 -30 30 h-140 q-30 0 -30 -30 v-170 q0 -20 20 -20z" fill="#D98E2B"/>
+<path d="M135 140 q-5 80 0 170" stroke="#fff" stroke-width="10" opacity=".25" fill="none" stroke-linecap="round"/>
+<rect x="135" y="190" width="130" height="80" rx="10" fill="#FFF6E5"/>
+<text x="200" y="225" font-family="Georgia,serif" font-size="22" text-anchor="middle" fill="#5B3A1A">Darna Miel</text>
+<text x="200" y="254" font-family="Arial,sans-serif" font-size="18" text-anchor="middle" fill="#D98E2B">Miel</text></svg>

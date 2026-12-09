@@ -1,0 +1,40 @@
+{% extends "boutique/base.html" %}{% load darna %}
+{% block titre %}Commande {{ c.reference }}{% endblock %}
+{% block contenu %}
+<h1>Commande {{ c.reference }}</h1>
+<p>Statut : <span class="statut statut-{{ c.statut }}">{{ c.get_statut_display }}</span></p>
+
+{% if c.statut == "A_CONFIRMER" %}
+  <div class="boite"><strong>Merci, votre commande est enregistrée.</strong><br>
+  Paiement à la livraison : notre équipe va vous appeler au {{ c.telephone }} pour confirmer l'adresse.
+  Vous paierez <strong>{{ c.total_ttc|tnd }}</strong> en espèces au livreur. Vos articles sont réservés.</div>
+{% elif c.statut == "VALIDEE" %}
+  <div class="boite">
+    {% if retour_passerelle %}<p><strong>Paiement en cours de vérification…</strong> Nous attendons la confirmation de la banque (la page de retour ne suffit pas à valider un paiement). Actualisez cette page dans un instant.</p>{% endif %}
+    <p>Votre commande attend son paiement par carte. Articles réservés jusqu'à <strong>{{ c.echeance|date:"H:i" }}</strong> ({{ c.echeance|timeuntil }} restantes).</p>
+    <form method="post" action="{% url 'payer' c.reference %}" data-un-seul-envoi>{% csrf_token %}<button class="btn" type="submit">Payer {{ c.total_ttc|tnd }} par carte</button></form>
+  </div>
+{% elif c.statut == "PAYEE" %}
+  <div class="boite"><strong>Paiement confirmé, merci !</strong> Un e-mail de confirmation vous a été envoyé. Votre colis va être préparé.</div>
+{% elif c.statut == "EXPIREE" %}
+  <div class="boite alerte">Le délai de paiement est dépassé : la commande a expiré et les articles ont été remis en vente.</div>
+{% endif %}
+
+<div class="deux-colonnes">
+  <div>
+    <h2>Articles</h2>
+    {% include "boutique/_recap.html" with total_ht=c.total_ht total_tva=c.total_tva total_ttc=c.total_ttc %}
+    <h3>TVA par taux</h3>
+    <div class="tableau-defile"><table><tr><th>Taux</th><th class="n">Base HT</th><th class="n">TVA</th></tr>
+    {% for t, r in recap.items %}<tr><td>{{ t|taux }}</td><td class="n">{{ r.base|tnd }}</td><td class="n">{{ r.tva|tnd }}</td></tr>{% endfor %}</table></div>
+  </div>
+  <div class="boite">
+    <h2>Livraison</h2>
+    <p>{{ c.nom_complet }}<br>{{ c.adresse }}<br>{{ c.ville }} - {{ c.zone }}<br>Tél. {{ c.telephone }}</p>
+    <p>Paiement : {{ c.get_mode_paiement_display }}</p>
+    {% if facture %}<p><a class="btn btn-clair" href="{{ facture.get_absolute_url }}">Facture {{ facture.numero }}</a></p>{% endif %}
+    {% for a in avoirs %}<p><a href="{{ a.get_absolute_url }}">Avoir {{ a.numero }}</a></p>{% endfor %}
+  </div>
+</div>
+<p><a href="{% url 'catalogue' %}">← Continuer mes achats</a></p>
+{% endblock %}
